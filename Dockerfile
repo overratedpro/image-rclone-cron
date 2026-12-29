@@ -1,7 +1,11 @@
-FROM alpine:3.25.1
+FROM docker.io/debian:13.8-slim
+
+ENV DPKG_FRONTEND=noninteractive
 
 RUN \
-    apk add --update --no-cache \
+    apt update -y \
+    && apt install -y \
+        cron \
         rclone
 
-ENTRYPOINT ["crond", "-f"]
+ENTRYPOINT ["cron", "-f"]
